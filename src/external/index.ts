@@ -46,4 +46,11 @@ export const external: Story[] = [
 		date: "Aug 11, 2026",
 		slug: "https://rai.robino.dev",
 	},
+	{
+		title: "Weeknights",
+		description: "A recipe book and weekly meal planner.",
+		keywords: ["cooking", "mcp"],
+		date: "Dec 5, 2026",
+		slug: "https://weeknights.org",
+	},
 ];
