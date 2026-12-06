@@ -1,6 +1,6 @@
 @layer theme, base, components, utilities;
 
-@import "uico";
+@import "./base.css";
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
@@ -133,6 +133,19 @@
 		--shiki-token-string-expression: var(--base-200);
 		--shiki-token-punctuation: var(--base-500);
 		--shiki-token-link: var(--base-300);
+
+		@media (prefers-color-scheme: dark) {
+			--base: oklch(0.55 0.02 257);
+			--chroma-start: 0.004;
+			--chroma-end: 0.004;
+			--light-end: 0.125;
+			--foreground: color-mix(in oklab, var(--base-300) 55%, var(--base-400));
+			--heading-foreground: var(--base-300);
+			--primary-background: var(--foreground);
+			--secondary-foreground: var(--heading-foreground);
+			--shiki-foreground: var(--heading-foreground);
+			--shiki-token-constant: var(--heading-foreground);
+		}
 	}
 
 	* {
@@ -331,16 +344,9 @@
 		);
 	}
 
-	html:has(.newspaper) {
-		--newspaper-backdrop: var(--background);
-
-		background-color: var(--newspaper-backdrop);
-	}
-
 	body:has(.newspaper) {
 		box-sizing: border-box;
 		margin: 0;
-		background-color: var(--newspaper-backdrop);
 		padding: clamp(0.75rem, 2.5vw, 2.5rem);
 		min-block-size: 100dvh;
 	}
@@ -351,22 +357,6 @@
 		padding-inline: clamp(1rem, 2.75vw, 3rem);
 		padding-block-start: clamp(0.75rem, 1.5vw, 1.5rem);
 		padding-block-end: clamp(1.25rem, 2.75vw, 3rem);
-	}
-
-	@media (prefers-color-scheme: dark) {
-		html:has(.newspaper) {
-			--newspaper-backdrop: color-mix(
-				in oklab,
-				var(--base-950) 35%,
-				var(--base-900)
-			);
-		}
-
-		.newspaper {
-			--background: color-mix(in oklab, var(--base-950) 35%, var(--base-900));
-
-			box-shadow: none;
-		}
 	}
 
 	.newspaper a:not(.button) {
