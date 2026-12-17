@@ -6,8 +6,9 @@
 		"dev": "vite",
 		"lint": "tailwint --fix",
 		"check": "tsc",
-		"build": "vite build && node scripts/post-to-x.ts",
+		"build": "vite build && node scripts/new-posts.ts",
 		"preview": "vite preview",
+		"share": "node scripts/share.ts",
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
