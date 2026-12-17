@@ -493,6 +493,11 @@
 		font-weight: 900;
 	}
 
+	/* lines up with the top of the asides beside it */
+	.newspaper-story > :first-child {
+		margin-block-start: 0;
+	}
+
 	.newspaper-story > h2:not(:first-child) {
 		border-block-start: 1px solid
 			color-mix(in oklab, var(--foreground) 35%, transparent);

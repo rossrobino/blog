@@ -20,12 +20,8 @@ function* Items({ post }: { post: Post }) {
 
 export const Headings = ({ post }: { post: Post }) => {
 	return (
-		<div class="prose mt-6">
-			<ul
-				class="article-contents"
-				data-article-navigation
-				aria-label="Table of contents"
-			>
+		<div class="prose">
+			<ul class="article-contents" data-article-navigation>
 				<Items post={post} />
 			</ul>
 		</div>

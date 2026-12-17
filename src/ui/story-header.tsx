@@ -16,10 +16,15 @@ const Byline = ({ post, linked }: { post: Story; linked: boolean }) => (
 		<span>
 			By <a href={homepage}>{author}</a>
 		</span>
-		<span aria-hidden="true">·</span>
-		<span>
-			<Categories post={post} />
-		</span>
+		{/* a full story's topics are linked beside it instead */}
+		{linked && (
+			<>
+				<span aria-hidden="true">·</span>
+				<span>
+					<Categories post={post} />
+				</span>
+			</>
+		)}
 	</p>
 );
 

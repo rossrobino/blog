@@ -28,15 +28,9 @@ function* Keywords({ post }: { post: Post }) {
 const Topics = ({ post, path }: { post: Post; path: string }) => (
 	<aside
 		class="newspaper-aside border-foreground/35 border-b py-5 lg:col-start-1 lg:row-start-1 lg:border-b-0 lg:py-0"
-		aria-labelledby="article-topics-heading"
+		aria-label="Topics"
 	>
-		<h2
-			id="article-topics-heading"
-			class="text-xs font-bold tracking-[0.16em] uppercase"
-		>
-			Filed under
-		</h2>
-		<ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-sm" aria-label="Topics">
+		<ul class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
 			<Keywords post={post} />
 		</ul>
 		<div class="mt-6 flex flex-wrap items-center gap-3">
@@ -111,14 +105,8 @@ const Article = ({
 		<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(10rem,0.8fr)_minmax(0,3fr)_minmax(10rem,0.8fr)]">
 			<aside
 				class="newspaper-aside border-foreground/35 border-b py-5 lg:col-start-3 lg:row-start-1 lg:border-b-0 lg:py-0"
-				aria-labelledby="article-navigation-heading"
+				aria-label="In this article"
 			>
-				<h2
-					id="article-navigation-heading"
-					class="text-xs font-bold tracking-[0.16em] uppercase"
-				>
-					In this article
-				</h2>
 				<Headings post={post} />
 			</aside>
 
