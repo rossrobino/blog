@@ -133,17 +133,14 @@ export const page = Route.get("/posts/:slug").use(async (c) => {
 
 	if (!post) return;
 
-	const markdown =
-		direct ||
-		c.req.headers.get("accept")?.toLowerCase().includes("text/markdown");
-
-	if (!direct) c.res.headers.set("vary", "Accept");
-
-	if (markdown) {
+	if (direct) {
 		c.res.body = post.source;
 		c.res.headers.set("content-type", "text/markdown; charset=utf-8");
 		return;
 	}
+
+	// the source when the request asks for Markdown, and `Vary: Accept` either way
+	if (c.markdown(post.source)) return;
 
 	const pathname = page.url({ params: { slug: post.slug } });
 

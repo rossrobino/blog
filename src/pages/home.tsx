@@ -356,13 +356,7 @@ async function* Front({ filter }: { filter: string }) {
 }
 
 export const page = Route.get("/").use((c) => {
-	c.res.headers.set("vary", "Accept");
-
-	if (c.req.headers.get("accept")?.toLowerCase().includes("text/markdown")) {
-		c.res.body = llmsText;
-		c.res.headers.set("content-type", "text/markdown; charset=utf-8");
-		return;
-	}
+	if (c.markdown(llmsText)) return;
 
 	const filter = section(c.url.searchParams.get("filter") ?? "all");
 	const all = filter === "all";

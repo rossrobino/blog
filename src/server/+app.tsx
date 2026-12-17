@@ -13,11 +13,13 @@ const notFound: Middleware = async (c, next) => {
 
 	if (c.res.body === undefined) {
 		c.res.status = 404;
-		c.res.headers.set("vary", "Accept");
 
-		if (c.req.headers.get("accept")?.toLowerCase().includes("text/markdown")) {
-			c.res.body = `# Not Found\n\nThe requested path \`${c.url.pathname}\` was not found.\n\n${seo.guidance}`;
-			c.res.headers.set("content-type", "text/markdown; charset=utf-8");
+		if (
+			c.markdown(
+				`# Not Found\n\nThe requested path \`${c.url.pathname}\` was not found.\n\n${seo.guidance}`,
+				404,
+			)
+		) {
 			return;
 		}
 
