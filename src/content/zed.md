@@ -11,7 +11,7 @@ VSCode used to be one of my most heavily used apps, now with AI tools I usually 
 
 ## Fast
 
-I had tried Zed before when it first came out and it was fast but didn't have the language and editing support that I wanted. Now that I don't write code myself anymore, I just wanted a nice way to look at and edit text. Zed opens really fast, and uses less memory than VSCode. The built in themes also look great.
+I had tried [Zed](https://zed.dev) before when it first came out and it was fast but didn't have the language and editing support that I wanted. Now that I don't write code myself anymore, I just wanted a nice way to look at and edit text. Zed opens really fast, and uses less memory than VSCode. The built in themes also look great.
 
 ## Disable AI
 
