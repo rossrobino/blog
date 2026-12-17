@@ -6,7 +6,7 @@
 		"dev": "vite",
 		"lint": "tailwint --fix",
 		"check": "tsc",
-		"build": "vite build",
+		"build": "vite build && node scripts/post-to-x.ts",
 		"preview": "vite preview",
 		"format": "prettier --write ."
 	},
@@ -19,6 +19,7 @@
 		"@shikijs/langs": "^4.6.1",
 		"@tailwindcss/language-server": "^0.16.0",
 		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
 		"domco": "^5.2.4",
 		"prettier": "^3.10.3",
 		"prettier-plugin-tailwindcss": "^0.8.1",

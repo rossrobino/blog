@@ -7,5 +7,5 @@
 
 		"paths": { "@": ["./src"], "@/*": ["./src/*"] }
 	},
-	"include": ["vite.config.ts", "prettier.config.js", "src"]
+	"include": ["vite.config.ts", "prettier.config.js", "src", "scripts"]
 }
