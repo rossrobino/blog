@@ -22,8 +22,8 @@ export const codeControls: NonNullable<Options["plugins"]>[number] = (md) => {
 	${
 		!info.endsWith("hide")
 			? `<div class="bg-base-800 flex items-center justify-between gap-2 rounded-t-md px-2 pt-px">
-		<span class="text-base-200 px-2 font-mono text-sm">${Render.escape(lang)}</span>
-		<drab-share class="contents" text="${Render.escape(token.content, true)}">
+		<span class="text-base-200 px-2 font-mono text-sm">${Render.escape({ markup: lang })}</span>
+		<drab-share class="contents" text="${Render.escape({ attr: token.content })}">
 			<button
 				data-trigger
 				type="button"

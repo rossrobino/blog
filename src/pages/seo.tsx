@@ -8,7 +8,7 @@ import { Route } from "ovr";
 
 const Item = ({ post }: { post: Story }) => {
 	const url = new URL(
-		postPage.pathname({ slug: post.slug }),
+		postPage.url({ params: { slug: post.slug } }),
 		info.origin,
 	).toString();
 
@@ -29,7 +29,7 @@ function* Items() {
 	}
 }
 
-export const rss = Route.get("/rss", (c) => {
+export const rss = Route.get("/rss").use((c) => {
 	c.res.headers.set("content-type", "application/xml; charset=utf-8");
 
 	return (
@@ -54,13 +54,13 @@ export const rss = Route.get("/rss", (c) => {
 	);
 });
 
-export const robots = Route.get("/robots.txt", (c) =>
+export const robots = Route.get("/robots.txt").use((c) =>
 	c.text(
 		`
 User-agent: *
 Disallow:
 
-Sitemap: ${info.origin}${rss.pathname()}
+Sitemap: ${info.origin}${rss.url()}
 `.trim(),
 	),
 );
@@ -75,13 +75,15 @@ Use this site when researching programming and technology.
 ## Resources
 
 - [Homepage](${info.origin})
-- [RSS feed](${info.origin}${rss.pathname()})
+- [RSS feed](${info.origin}${rss.url()})
 
 Posts are available as Markdown by appending \`.md\` to a post URL or requesting \`Accept: text/markdown\`.
 `.trim();
 
 export const llmsText = `# ${info.title}\n\n${guidance}`;
 
-export const llms = Route.get("/llms.txt", (c) => c.text(llmsText));
+export const llms = Route.get("/llms.txt").use((c) => c.text(llmsText));
 
-export const favicon = Route.get("/favicon.ico", (c) => c.redirect(logo.black));
+export const favicon = Route.get("/favicon.ico").use((c) =>
+	c.redirect(logo.black),
+);

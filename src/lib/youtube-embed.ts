@@ -7,7 +7,7 @@ export const youtubeEmbed: NonNullable<Options["plugins"]>[number] = (md) => {
 		const token = tokens[i];
 		const src = token?.attrGet("src");
 
-		if (src?.startsWith("yt:")) {
+		if (typeof src === "string" && src.startsWith("yt:")) {
 			const title = token?.content || token?.attrGet("alt") || "YouTube video";
 
 			return /* html */ `

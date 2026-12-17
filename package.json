@@ -11,30 +11,30 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
-		"@domcojs/vercel": "^3.1.4",
+		"@domcojs/vercel": "^3.2.2",
 		"@iconify-json/ph": "^1.2.2",
 		"@iconify/tailwind4": "^1.2.3",
-		"@robino/prettier": "^2.0.3",
+		"@robino/prettier": "^2.0.4",
 		"@robino/tsconfig": "^3.0.0",
-		"@shikijs/langs": "^4.4.2",
+		"@shikijs/langs": "^4.6.1",
 		"@tailwindcss/language-server": "^0.16.0",
-		"@tailwindcss/vite": "^4.3.3",
-		"domco": "^5.0.4",
-		"prettier": "^3.9.6",
+		"@tailwindcss/vite": "^4.3.5",
+		"domco": "^5.2.4",
+		"prettier": "^3.10.3",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"tailwindcss": "^4.3.3",
-		"tailwint": "^1.1.15",
+		"tailwindcss": "^4.3.5",
+		"tailwint": "^1.1.16",
 		"typescript": "^7.0.2",
-		"vite": "^8.2.1"
+		"vite": "^8.4.4"
 	},
 	"dependencies": {
-		"@fontsource-variable/inconsolata": "^5.3.0",
-		"@fontsource-variable/literata": "^5.3.0",
-		"@robino/md": "^6.1.0",
+		"@fontsource-variable/inconsolata": "^5.3.1",
+		"@fontsource-variable/literata": "^5.3.1",
+		"@robino/md": "^8.0.0",
 		"@vercel/analytics": "^2.0.1",
 		"clsx": "^2.1.1",
 		"drab": "^8.0.0",
 		"echarts": "^6.1.0",
-		"ovr": "^6.2.4"
+		"ovr": "^7.0.0"
 	}
 }

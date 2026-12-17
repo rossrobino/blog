@@ -59,7 +59,7 @@ const outside = (slug: string) =>
 	slug.startsWith("http://") || slug.startsWith("https://");
 
 const href = (slug: string) =>
-	outside(slug) ? slug : postPage.pathname({ slug });
+	outside(slug) ? slug : postPage.url({ params: { slug } });
 
 const Excerpt = ({
 	post,
@@ -73,7 +73,8 @@ const Excerpt = ({
 	inline?: boolean;
 	minimum?: number;
 	ellipsis?: boolean;
-}) => Render.html(preview(post, { length, inline, minimum, ellipsis }));
+}) =>
+	Render.raw({ markup: preview(post, { length, inline, minimum, ellipsis }) });
 
 const Card = ({
 	post,
@@ -354,7 +355,7 @@ async function* Front({ filter }: { filter: string }) {
 	if (archive.length > 0) yield <Archive stories={archive} />;
 }
 
-export const page = Route.get("/", (c) => {
+export const page = Route.get("/").use((c) => {
 	c.res.headers.set("vary", "Accept");
 
 	if (c.req.headers.get("accept")?.toLowerCase().includes("text/markdown")) {
@@ -371,7 +372,7 @@ export const page = Route.get("/", (c) => {
 			head={
 				<Head
 					title={all ? info.title : `${info.title} - ${filter}`}
-					canonical={all ? page.pathname() : page.url({ search: { filter } })}
+					canonical={all ? page.url() : page.url({ search: { filter } })}
 				/>
 			}
 			current={filter}

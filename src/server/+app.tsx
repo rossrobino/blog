@@ -56,21 +56,21 @@ const headers: Middleware = async (c, next) => {
 	}
 
 	const links = [
-		`<${seo.rss.pathname()}>; rel="alternate"; type="application/rss+xml"`,
+		`<${seo.rss.url()}>; rel="alternate"; type="application/rss+xml"`,
 	];
 
 	if (c.route === post.page) {
-		const slug = c.params.slug;
+		const { slug } = c.params as { slug?: string };
 
 		if (!slug) return;
 
 		if (slug.endsWith(".md")) {
 			links.push(
-				`<${post.page.pathname({ slug: slug.slice(0, -3) })}>; rel="canonical"; type="text/html"`,
+				`<${post.page.url({ params: { slug: slug.slice(0, -3) } })}>; rel="canonical"; type="text/html"`,
 			);
 		} else {
 			links.push(
-				`<${post.page.pathname({ slug: `${slug}.md` })}>; rel="alternate"; type="text/markdown"`,
+				`<${post.page.url({ params: { slug: `${slug}.md` } })}>; rel="alternate"; type="text/markdown"`,
 			);
 		}
 	}

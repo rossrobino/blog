@@ -12,7 +12,8 @@ import { SocialLinks } from "@/ui/social-links";
 import { StoryHeader } from "@/ui/story-header";
 import { Render, Route } from "ovr";
 
-const markdownPath = (slug: string) => page.pathname({ slug: `${slug}.md` });
+const markdownPath = (slug: string) =>
+	page.url({ params: { slug: `${slug}.md` } });
 
 function* Keywords({ post }: { post: Post }) {
 	for (const keyword of new Set(post.keywords.map(section))) {
@@ -41,7 +42,7 @@ const Topics = ({ post, path }: { post: Post; path: string }) => (
 		<div class="mt-6 flex flex-wrap items-center gap-3">
 			<a
 				class="button secondary"
-				href={`${repository}/blob/main/src/content/${post.slug}.md`}
+				href={`${repository}/blob/main/src/content/${post.file}`}
 			>
 				Edit
 			</a>
@@ -122,7 +123,7 @@ const Article = ({
 			</aside>
 
 			<div class="newspaper-story prose max-w-none min-w-0 text-lg leading-relaxed lg:col-start-2 lg:row-start-1">
-				{Render.html(post.html)}
+				{Render.raw({ markup: post.html })}
 			</div>
 
 			<Topics post={post} path={path} />
@@ -136,7 +137,7 @@ const Article = ({
  * Serves a post as HTML by default and returns the complete original Markdown
  * source, including frontmatter, for negotiated requests and `.md` paths.
  */
-export const page = Route.get("/posts/:slug", async (c) => {
+export const page = Route.get("/posts/:slug").use(async (c) => {
 	const direct = c.params.slug.endsWith(".md");
 	const slug = direct ? c.params.slug.slice(0, -3) : c.params.slug;
 	const i = localPosts.findIndex((post) => post.slug === slug);
@@ -156,7 +157,7 @@ export const page = Route.get("/posts/:slug", async (c) => {
 		return;
 	}
 
-	const pathname = page.pathname({ slug: post.slug });
+	const pathname = page.url({ params: { slug: post.slug } });
 
 	return (
 		<Layout

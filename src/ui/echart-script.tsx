@@ -7,8 +7,8 @@ import { Render } from "ovr";
  */
 export const EChartScript = (props: {
 	post: Story;
-}): Render.Chunk | undefined => {
+}): ReturnType<typeof Render.raw> | undefined => {
 	if (!props.post.chart) return;
 
-	return Render.html(tags);
+	return Render.raw({ markup: tags });
 };

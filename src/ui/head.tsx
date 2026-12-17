@@ -49,9 +49,9 @@ const StructuredData = ({
 				],
 			};
 
-	return Render.html(
-		`<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`,
-	);
+	return Render.raw({
+		markup: `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`,
+	});
 };
 
 export const Head = ({
@@ -83,7 +83,7 @@ export const Head = ({
 				rel="alternate"
 				type="application/rss+xml"
 				title={info.title}
-				href={rss.pathname()}
+				href={rss.url()}
 			/>
 			{markdown && (
 				<link rel="alternate" type="text/markdown" href={markdown} />

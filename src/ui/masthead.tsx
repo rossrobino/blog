@@ -34,7 +34,7 @@ function* Sections({
 }) {
 	yield (
 		<a
-			href={route?.pathname() ?? "/"}
+			href={route?.url() ?? "/"}
 			class="button ghost shrink-0 uppercase"
 			aria-current={current === "all" ? "page" : "false"}
 		>
@@ -80,7 +80,7 @@ export const Masthead = ({
 				class={`border-foreground/35 grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-2 text-xs tracking-[0.16em] uppercase ${compact ? "" : "border-b"}`}
 			>
 				<a
-					href={route?.pathname() ?? "/"}
+					href={route?.url() ?? "/"}
 					class="col-start-1 text-start no-underline"
 				>
 					{info.title}

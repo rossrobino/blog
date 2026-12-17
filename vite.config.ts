@@ -3,6 +3,7 @@ import { FrontmatterSchema } from "./src/lib/schema.ts";
 import { youtubeEmbed } from "./src/lib/youtube-embed.ts";
 import { adapter } from "@domcojs/vercel";
 import { md } from "@robino/md";
+import { highlighter } from "@robino/md/highlight";
 import langAstro from "@shikijs/langs/astro";
 import langBash from "@shikijs/langs/bash";
 import langCss from "@shikijs/langs/css";
@@ -26,7 +27,7 @@ export default defineConfig({
 		tailwindcss(),
 		md({
 			FrontmatterSchema,
-			highlighter: {
+			highlighter: highlighter({
 				langs: [
 					langCss,
 					langHtml,
@@ -41,7 +42,7 @@ export default defineConfig({
 					langYml,
 				],
 				langAlias: { js: "tsx", ts: "tsx", jsx: "tsx", mdx: "md" },
-			},
+			}),
 			plugins: [youtubeEmbed, codeControls],
 		}),
 	],
