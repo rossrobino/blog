@@ -8,16 +8,22 @@ const IssueDate = ({ date }: { date: string | undefined }) => {
 	const value = date ? parseDate(date) : new Date();
 
 	return (
-		<span class="col-start-3 text-end">
+		<span class="col-start-3 text-end whitespace-nowrap">
 			<span class="hidden md:inline">
 				{new Intl.DateTimeFormat("en-US", {
 					dateStyle: "full",
 					timeZone: "America/Detroit",
 				}).format(value)}
 			</span>
-			<span class="md:hidden">
+			<span class="hidden sm:inline md:hidden">
 				{new Intl.DateTimeFormat("en-US", {
 					dateStyle: "long",
+					timeZone: "America/Detroit",
+				}).format(value)}
+			</span>
+			<span class="sm:hidden">
+				{new Intl.DateTimeFormat("en-US", {
+					dateStyle: "medium",
 					timeZone: "America/Detroit",
 				}).format(value)}
 			</span>
@@ -35,7 +41,7 @@ function* Sections({
 	yield (
 		<a
 			href={route?.url() ?? "/"}
-			class="button ghost shrink-0 uppercase"
+			class="newspaper-section-link shrink-0 uppercase"
 			aria-current={current === "all" ? "page" : "false"}
 		>
 			All
@@ -49,7 +55,7 @@ function* Sections({
 					route?.url({ search: { filter } }) ??
 					`/?filter=${encodeURIComponent(filter)}`
 				}
-				class="button ghost shrink-0 uppercase"
+				class="newspaper-section-link shrink-0 uppercase"
 				aria-current={filter === current ? "page" : "false"}
 			>
 				{filter}
@@ -77,46 +83,48 @@ export const Masthead = ({
 			class={`newspaper-double-rule-top cursor-default ${joined ? "" : "mb-6"}`}
 		>
 			<div
-				class={`border-foreground/35 grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-2 text-xs tracking-[0.16em] uppercase ${compact ? "" : "border-b"}`}
+				class={`border-foreground/35 flex items-center justify-between gap-4 py-2 text-xs tracking-[0.16em] whitespace-nowrap uppercase sm:grid sm:grid-cols-[1fr_auto_1fr] ${compact ? "" : "border-b"}`}
 			>
-				<a
-					href={route?.url() ?? "/"}
-					class="col-start-1 text-start no-underline"
-				>
-					{info.title}
-				</a>
-				<span class="col-start-2 hidden text-center italic sm:inline">
+				{compact ? (
+					// the only link home on a page without the nameplate
+					<a
+						href={route?.url() ?? "/"}
+						class="col-start-1 text-start no-underline"
+					>
+						{info.title}
+					</a>
+				) : (
+					<span class="col-start-1 text-start">
+						<span class="hidden lg:inline">Independent journal </span>
+						by <a href={info.homepage}>{info.author}</a>
+					</span>
+				)}
+				<span class="col-start-2 hidden text-center sm:inline">
 					{info.location}
 				</span>
 				<IssueDate date={date} />
 			</div>
 
 			{!compact && (
-				<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-6 pb-3 text-center md:pt-7 md:pb-4">
-					<div class="text-left">
-						<p class="hidden text-sm italic md:block">
-							Independent journal,
-							<br />
-							written by <a href={info.homepage}>{info.author}</a>
-						</p>
-					</div>
-					<h1 class="text-3xl font-black sm:text-4xl lg:text-6xl">
-						{info.title}
-					</h1>
-					<div class="flex justify-end">
-						<SiteSearch />
-					</div>
-				</div>
+				<h1 class="pt-6 pb-5 text-center text-3xl font-black sm:text-4xl md:pt-8 md:pb-6 lg:text-6xl">
+					{info.title}
+				</h1>
 			)}
 
 			{!compact && (
-				<nav class="pt-2 pb-1.5" aria-label="Filter posts by topic">
-					<div class="overflow-x-auto pb-1.5">
-						<div class="mx-auto flex w-max min-w-full items-center justify-center gap-2">
+				<div class="border-foreground/35 flex items-center gap-4 border-t py-1.5">
+					<nav
+						class="newspaper-sections -ms-2 min-w-0 flex-1 overflow-x-auto"
+						aria-label="Filter posts by topic"
+					>
+						<div class="flex w-max items-center gap-2">
 							<Sections current={current} route={route} />
 						</div>
+					</nav>
+					<div class="shrink-0">
+						<SiteSearch />
 					</div>
-				</nav>
+				</div>
 			)}
 			<div
 				class={

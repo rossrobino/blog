@@ -369,9 +369,33 @@
 		text-decoration-color: currentColor;
 	}
 
-	.newspaper nav a[aria-current="page"] {
-		background-color: var(--foreground);
-		color: var(--background);
+	/* scrolls sideways on small screens, fading out where it's cut off */
+	.newspaper-sections {
+		mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
+		scrollbar-width: none;
+	}
+
+	/* the masthead's topics: links, the current one underlined */
+	.newspaper a.newspaper-section-link {
+		padding: var(--size-1) var(--size-2);
+		color: var(--foreground);
+		font-size: var(--font-size-2);
+		line-height: var(--line-height-2);
+		font-family: var(--font-heading);
+		letter-spacing: var(--letter-spacing-2);
+		text-decoration-line: none;
+		text-decoration-thickness: 0.1em;
+		text-underline-offset: 0.3em;
+	}
+
+	.newspaper a.newspaper-section-link:hover {
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	}
+
+	.newspaper a.newspaper-section-link[aria-current="page"] {
+		text-decoration-line: underline;
+		text-decoration-color: currentColor;
 	}
 
 	.newspaper .prose p {
@@ -557,7 +581,7 @@
 
 		.newspaper-briefs-wide::after {
 			position: absolute;
-			inset-block: 3.5rem 1.5rem;
+			inset-block: 2rem 1.5rem;
 			inset-inline-start: 50%;
 			background-color: color-mix(in oklab, var(--foreground) 35%, transparent);
 			inline-size: 1px;
@@ -582,7 +606,6 @@
 			column-gap: 1.5rem;
 		}
 
-		.newspaper-briefs > h2,
 		.newspaper-briefs > article:only-of-type {
 			grid-column: 1 / -1;
 		}

@@ -146,8 +146,8 @@ function* Cards({ stories, split }: { stories: Story[]; split: boolean }) {
 					i === 0
 						? "pt-2"
 						: split && i === 1
-							? "border-foreground/35 border-t pt-6 sm:border-t-0 sm:pt-2"
-							: "border-foreground/35 border-t pt-6 sm:border-t-0 sm:pt-4 lg:border-t lg:pt-6",
+							? "pt-8 sm:pt-2"
+							: "pt-8 sm:pt-4 lg:pt-8",
 					split && i % 2 === 0 && "lg:mr-5",
 					split && i % 2 === 1 && "lg:ml-5",
 				)}
@@ -156,13 +156,24 @@ function* Cards({ stories, split }: { stories: Story[]; split: boolean }) {
 	}
 }
 
-const StoryLink = ({ post }: { post: Story }) => {
+/** `stretched` makes the link cover its card, which must be `relative`. */
+const StoryLink = ({
+	post,
+	stretched = false,
+}: {
+	post: Story;
+	stretched?: boolean;
+}) => {
 	const external = outside(post.slug);
 
 	return (
 		<a
 			href={href(post.slug)}
-			class={external ? "inline-flex items-start gap-1" : ""}
+			class={clsx(
+				external && "inline-flex items-start gap-1",
+				stretched &&
+					"group-hover:decoration-current after:absolute after:inset-0 focus-visible:outline-none",
+			)}
 			{...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
 		>
 			<span class="line-clamp-3">{post.title}</span>
@@ -180,14 +191,7 @@ const StoryLink = ({ post }: { post: Story }) => {
 };
 
 const Dispatch = ({ post, i }: { post: Story; i: number }) => (
-	<article
-		class={clsx(
-			"pb-6",
-			i === 0
-				? "pt-2"
-				: "border-foreground/35 border-t pt-6 sm:border-t-0 sm:pt-4 lg:border-t lg:pt-6",
-		)}
-	>
+	<article class={clsx("pb-6", i === 0 ? "pt-2" : "pt-8 sm:pt-4 lg:pt-8")}>
 		<h3
 			class={clsx("text-xl leading-tight font-bold", {
 				"tracking-wide uppercase": i === 1,
@@ -235,7 +239,8 @@ const Features = ({
 			<Lead post={lead} sides={sides} />
 
 			{briefs.length > 0 && (
-				<div
+				<section
+					aria-label="In brief"
 					class={clsx(
 						"newspaper-briefs lg:col-start-2 lg:row-start-1 lg:pt-8",
 						split
@@ -244,16 +249,8 @@ const Features = ({
 						dispatches.length > 0 && "newspaper-column-rule",
 					)}
 				>
-					<h2
-						class={clsx(
-							"text-foreground/70 pb-1 text-xs font-bold tracking-[0.18em] uppercase",
-							split && "lg:col-span-2",
-						)}
-					>
-						In brief
-					</h2>
 					<Cards stories={primary} split={split} />
-				</div>
+				</section>
 			)}
 
 			{dispatches.length > 0 && (
@@ -264,24 +261,13 @@ const Features = ({
 						briefs.length > 0 ? "lg:col-start-3" : "lg:col-start-2",
 					)}
 				>
-					{overflow && (
-						<Card
-							post={overflow}
-							i={2}
-							classes="border-foreground/35 border-t pt-6 lg:border-t-0 lg:pt-6"
-						/>
-					)}
-					<div class="newspaper-briefs">
-						<h2
-							class={clsx(
-								"text-foreground/70 pb-1 text-xs font-bold tracking-[0.18em] uppercase",
-								overflow && "border-foreground/35 border-t pt-6",
-							)}
-						>
-							External dispatch
-						</h2>
+					{overflow && <Card post={overflow} i={2} classes="pt-8 lg:pt-2" />}
+					<section
+						aria-label="External dispatch"
+						class={clsx("newspaper-briefs", overflow && "pt-6")}
+					>
 						<Dispatches stories={dispatches} />
-					</div>
+					</section>
 				</div>
 			)}
 		</section>
@@ -289,12 +275,13 @@ const Features = ({
 };
 
 const ArchiveCard = ({ post }: { post: Story }) => (
-	<article class="border-foreground/35 border-b py-5">
+	// the whole card is the link, and shows where it starts and ends on hover
+	<article class="group hover:bg-muted has-focus-visible:bg-muted has-focus-visible:outline-foreground relative -mx-3 mb-4 rounded-md px-3 pt-3 pb-4 transition-colors has-focus-visible:outline-2">
 		<p class="mb-2 text-xs tracking-[0.13em] uppercase">
 			{post.date} · {section(post.keywords[0] ?? "")}
 		</p>
 		<h3 class="text-xl leading-tight font-bold">
-			<StoryLink post={post} />
+			<StoryLink post={post} stretched />
 		</h3>
 		<p class="mt-2 line-clamp-3 text-sm leading-relaxed italic">
 			{post.description}
@@ -307,13 +294,10 @@ function* ArchiveCards({ stories }: { stories: Story[] }) {
 }
 
 const Archive = ({ stories }: { stories: Story[] }) => (
-	<section class="mt-8" aria-labelledby="archive-heading">
-		<h2
-			id="archive-heading"
-			class="text-foreground/70 pb-3 text-xs font-bold tracking-[0.18em] uppercase"
-		>
-			Archive
-		</h2>
+	<section
+		class="border-foreground/35 mt-10 border-t pt-8"
+		aria-label="Archive"
+	>
 		<div class="newspaper-archive grid gap-x-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 			<ArchiveCards stories={stories} />
 		</div>
