@@ -1,4 +1,4 @@
-# The Public Interface
+# Public Interface
 
 _Independent journal, written by Ross Robino_
 

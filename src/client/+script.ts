@@ -45,11 +45,17 @@ const contents = () => {
 				}
 			}
 		};
-		const observer = new IntersectionObserver(update, {
-			rootMargin: "0px 0px -75% 0px",
-		});
+		let frame = 0;
 
-		for (const { target } of items.slice(1)) observer.observe(target);
+		// observing the headings instead would miss any a fast scroll jumps past
+		document.addEventListener(
+			"scroll",
+			() => {
+				cancelAnimationFrame(frame);
+				frame = requestAnimationFrame(update);
+			},
+			{ passive: true },
+		);
 		update();
 	}
 };

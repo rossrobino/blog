@@ -122,17 +122,21 @@
 		--font-family-sans: "Literata Variable", serif;
 		--heading-letter-spacing: 0.01em;
 		--light-start: 1;
-		--shiki-foreground: var(--base-100);
-		--shiki-background: var(--base-900);
-		--shiki-token-constant: var(--base-50);
-		--shiki-token-string: var(--base-300);
-		--shiki-token-comment: var(--base-400);
-		--shiki-token-keyword: var(--base-400);
-		--shiki-token-parameter: var(--base-300);
-		--shiki-token-function: var(--base-300);
-		--shiki-token-string-expression: var(--base-200);
-		--shiki-token-punctuation: var(--base-500);
-		--shiki-token-link: var(--base-300);
+		--shiki-foreground: var(--base-800);
+		--shiki-background: color-mix(
+			in oklab,
+			var(--muted-background) 45%,
+			var(--background)
+		);
+		--shiki-token-constant: var(--base-950);
+		--shiki-token-string: var(--base-600);
+		--shiki-token-comment: var(--base-600);
+		--shiki-token-keyword: var(--base-600);
+		--shiki-token-parameter: var(--base-700);
+		--shiki-token-function: var(--base-900);
+		--shiki-token-string-expression: var(--base-600);
+		--shiki-token-punctuation: var(--base-600);
+		--shiki-token-link: var(--base-700);
 
 		@media (prefers-color-scheme: dark) {
 			--base: oklch(0.55 0.02 257);
@@ -145,6 +149,14 @@
 			--secondary-foreground: var(--heading-foreground);
 			--shiki-foreground: var(--heading-foreground);
 			--shiki-token-constant: var(--heading-foreground);
+			--shiki-token-string: var(--base-300);
+			--shiki-token-comment: var(--base-400);
+			--shiki-token-keyword: var(--base-400);
+			--shiki-token-parameter: var(--base-300);
+			--shiki-token-function: var(--base-300);
+			--shiki-token-string-expression: var(--base-200);
+			--shiki-token-punctuation: var(--base-400);
+			--shiki-token-link: var(--base-300);
 		}
 	}
 
@@ -182,9 +194,11 @@
 	pre {
 		margin-inline: -1.5rem;
 		border-radius: 0;
+		background-color: var(--shiki-background);
 		padding-inline: 0;
+		scrollbar-color: var(--shiki-token-comment) transparent;
+		color: var(--shiki-foreground);
 		font-size: var(--font-size-3);
-		@apply shadow-sm;
 
 		@media (min-width: 640px) {
 			margin-inline: 0;
@@ -205,7 +219,7 @@
 			height: 2.5ch;
 
 			&.highlighted {
-				background-color: var(--color-base-800);
+				background-color: light-dark(var(--base-200), var(--base-800));
 			}
 		}
 	}
@@ -262,12 +276,20 @@
 		@apply mt-12 mb-8 block h-124 w-full;
 	}
 
+	.code-block {
+		border-block: var(--border);
+		background-color: var(--shiki-background);
+
+		@media (min-width: 640px) {
+			border-radius: var(--radius-md);
+			border-inline: var(--border);
+		}
+	}
+
 	.code-block pre {
 		margin-inline: 0;
 		margin-block: 0 !important;
-		box-shadow: none;
-		border-start-start-radius: 0;
-		border-start-end-radius: 0;
+		background-color: transparent !important;
 		padding-block: calc(var(--spacing) * 4) !important;
 	}
 
@@ -299,49 +321,9 @@
 		}
 	}
 
-	.newspaper-double-rule-top,
-	.newspaper-double-rule-bottom {
-		position: relative;
-	}
-
-	.newspaper-double-rule-top {
-		border-block-start: 4px solid transparent;
-	}
-
-	.newspaper-double-rule-bottom {
-		border-block-end: 4px solid transparent;
-	}
-
-	.newspaper-double-rule-top::before,
-	.newspaper-double-rule-bottom::after {
-		position: absolute;
-		inset-inline: 0;
-		background: linear-gradient(
-			to bottom,
-			color-mix(in oklab, var(--foreground) 50%, transparent) 0 1px,
-			transparent 1px 3px,
-			var(--foreground) 3px 4px
-		);
-		block-size: 4px;
-		pointer-events: none;
-		content: "";
-	}
-
-	.newspaper-double-rule-top::before {
-		inset-block-start: -4px;
-	}
-
-	.newspaper-double-rule-bottom::after {
-		inset-block-end: -4px;
-	}
-
-	.newspaper-double-rule-inverted::after {
-		background: linear-gradient(
-			to bottom,
-			var(--foreground) 0 1px,
-			transparent 1px 3px,
-			color-mix(in oklab, var(--foreground) 50%, transparent) 3px 4px
-		);
+	/* the page's one strong rule */
+	.newspaper-masthead {
+		border-block-end: 3px solid var(--foreground);
 	}
 
 	body:has(.newspaper) {
@@ -366,6 +348,26 @@
 	}
 
 	.newspaper a:not(.button):hover {
+		text-decoration-color: currentColor;
+	}
+
+	/* a button that reads as one of the links beside it */
+	button.text-button {
+		border-radius: 0;
+		background-color: transparent;
+		padding: 0;
+		block-size: auto;
+		color: inherit;
+		font-size: inherit;
+		line-height: inherit;
+		font-family: inherit;
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.14em;
+	}
+
+	button.text-button:hover {
 		text-decoration-color: currentColor;
 	}
 
@@ -400,6 +402,27 @@
 
 	.newspaper .prose p {
 		text-wrap: pretty;
+	}
+
+	.newspaper-lead-header {
+		container-type: inline-size;
+	}
+
+	/* sized to the column, smaller as the headline gets longer */
+	.newspaper-lead-headline {
+		font-size: clamp(2.5rem, 14cqi, 8rem);
+		line-height: 0.95;
+		letter-spacing: -0.02em;
+	}
+
+	.newspaper-lead-headline-medium {
+		font-size: clamp(2.25rem, 9cqi, 5rem);
+		line-height: 1;
+	}
+
+	.newspaper-lead-headline-long {
+		font-size: clamp(2rem, 6.5cqi, 3.5rem);
+		line-height: 1.05;
 	}
 
 	.newspaper-lead-preview {
@@ -575,54 +598,9 @@
 			content: "";
 		}
 
-		.newspaper-briefs-wide {
-			position: relative;
-		}
-
-		.newspaper-briefs-wide::after {
-			position: absolute;
-			inset-block: 2rem 1.5rem;
-			inset-inline-start: 50%;
-			background-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-			inline-size: 1px;
-			pointer-events: none;
-			content: "";
-		}
-
 		.newspaper-aside {
 			position: sticky;
 			inset-block-start: 1.5rem;
-		}
-	}
-
-	.newspaper-archive article {
-		break-inside: avoid;
-	}
-
-	@media (min-width: 640px) and (max-width: 1023px) {
-		.newspaper-briefs {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: 1.5rem;
-		}
-
-		.newspaper-briefs > article:only-of-type {
-			grid-column: 1 / -1;
-		}
-
-		.newspaper-briefs > article:nth-of-type(even) {
-			position: relative;
-			padding-inline-start: 1.5rem;
-		}
-
-		.newspaper-briefs > article:nth-of-type(even)::before {
-			position: absolute;
-			inset-block: 1.25rem;
-			inset-inline-start: 0;
-			background-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-			inline-size: 1px;
-			pointer-events: none;
-			content: "";
 		}
 	}
 

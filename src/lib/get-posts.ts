@@ -1,7 +1,6 @@
 import { external } from "@/external";
 import { formatDate, parseDate } from "@/lib/format-date";
 import { getSlug, isDraft } from "@/lib/get-slug";
-import { section } from "@/lib/section";
 import type { Story } from "@/lib/types";
 import type { Heading } from "@robino/md";
 
@@ -68,28 +67,5 @@ const getPosts = () =>
 		...getLocalPosts(),
 	].sort(byDate);
 
-export const getKeywords = (posts: Story[]) => {
-	const counts: Record<string, number> = {};
-
-	for (const post of posts) {
-		for (const keyword of new Set(post.keywords.map(section))) {
-			if (counts[keyword]) {
-				counts[keyword]++;
-			} else {
-				counts[keyword] = 1;
-			}
-		}
-	}
-
-	const topKeywords = Object.entries(counts)
-		.map(([word, quantity]) => ({ word, quantity }))
-		.sort((a, b) => b.quantity - a.quantity)
-		.slice(0, 9) // top keywords only
-		.map((item) => item.word);
-
-	return topKeywords;
-};
-
 export const posts = getPosts();
 export const localPosts = getLocalPosts();
-export const keywords = getKeywords(posts);

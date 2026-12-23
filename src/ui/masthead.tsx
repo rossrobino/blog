@@ -1,6 +1,6 @@
 import { parseDate } from "@/lib/format-date";
-import { keywords } from "@/lib/get-posts";
 import * as info from "@/lib/info";
+import { sectionNames } from "@/lib/section";
 import { SiteSearch } from "@/ui/site-search";
 import type { Route } from "ovr";
 
@@ -48,7 +48,7 @@ function* Sections({
 		</a>
 	);
 
-	for (const filter of keywords) {
+	for (const filter of sectionNames) {
 		yield (
 			<a
 				href={
@@ -79,12 +79,8 @@ export const Masthead = ({
 	route?: Route.Get;
 }) => {
 	return (
-		<header
-			class={`newspaper-double-rule-top cursor-default ${joined ? "" : "mb-6"}`}
-		>
-			<div
-				class={`border-foreground/35 flex items-center justify-between gap-4 py-2 text-xs tracking-[0.16em] whitespace-nowrap uppercase sm:grid sm:grid-cols-[1fr_auto_1fr] ${compact ? "" : "border-b"}`}
-			>
+		<header class={`newspaper-masthead cursor-default ${joined ? "" : "mb-6"}`}>
+			<div class="flex items-center justify-between gap-4 py-2 text-xs tracking-[0.16em] whitespace-nowrap uppercase sm:grid sm:grid-cols-[1fr_auto_1fr]">
 				{compact ? (
 					// the only link home on a page without the nameplate
 					<a
@@ -106,13 +102,13 @@ export const Masthead = ({
 			</div>
 
 			{!compact && (
-				<h1 class="pt-6 pb-5 text-center text-3xl font-black sm:text-4xl md:pt-8 md:pb-6 lg:text-6xl">
+				<h1 class="pt-6 pb-5 text-center text-[clamp(1.75rem,9.5vw,4.5rem)] leading-none font-black md:pt-8 md:pb-7">
 					{info.title}
 				</h1>
 			)}
 
 			{!compact && (
-				<div class="border-foreground/35 flex items-center gap-4 border-t py-1.5">
+				<div class="flex items-center gap-4 py-1.5">
 					<nav
 						class="newspaper-sections -ms-2 min-w-0 flex-1 overflow-x-auto"
 						aria-label="Filter posts by topic"
@@ -126,14 +122,6 @@ export const Masthead = ({
 					</div>
 				</div>
 			)}
-			<div
-				class={
-					compact
-						? "border-foreground border-b"
-						: "newspaper-double-rule-bottom newspaper-double-rule-inverted"
-				}
-				aria-hidden="true"
-			></div>
 		</header>
 	);
 };

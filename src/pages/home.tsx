@@ -1,19 +1,17 @@
+import { parseDate } from "@/lib/format-date";
 import { getPost, posts } from "@/lib/get-posts";
 import * as info from "@/lib/info";
-import { section } from "@/lib/section";
+import { inSection, section } from "@/lib/section";
 import type { Story } from "@/lib/types";
 import { Layout } from "@/pages/layout";
 import { page as postPage } from "@/pages/posts";
 import { llmsText } from "@/pages/seo";
 import { Head } from "@/ui/head";
-import { StoryHeader } from "@/ui/story-header";
+import { LeadHeader } from "@/ui/story-header";
 import { clsx } from "clsx";
 import { Render, Route } from "ovr";
 
-const preview = (
-	post: Story,
-	{ length = 3, inline = false, minimum = 0, ellipsis = false } = {},
-) => {
+const preview = (post: Story, { length = 3, minimum = 0 } = {}) => {
 	const paragraphs =
 		"html" in post && typeof post.html === "string"
 			? post.html
@@ -27,8 +25,7 @@ const preview = (
 			: undefined;
 
 	if (!paragraphs?.length) {
-		const description = ellipsis ? `${post.description}…` : post.description;
-		return inline ? description : `<p>${description}</p>`;
+		return `<p>${post.description}</p>`;
 	}
 
 	const excerpt = [];
@@ -41,18 +38,13 @@ const preview = (
 		size += paragraph.replace(/<[^>]+>/g, "").trim().length;
 	}
 
-	return inline
-		? excerpt
-				.map((paragraph) => paragraph.replace(/^<p(?:\s[^>]*)?>|<\/p>$/g, ""))
-				.join(" ")
-		: excerpt
-				.map((paragraph, i) =>
-					i === excerpt.length - 1 &&
-					(ellipsis || paragraphs.length > excerpt.length)
-						? paragraph.replace(/<\/p>$/, "…</p>")
-						: paragraph,
-				)
-				.join("");
+	return excerpt
+		.map((paragraph, i) =>
+			i === excerpt.length - 1 && paragraphs.length > excerpt.length
+				? paragraph.replace(/<\/p>$/, "…</p>")
+				: paragraph,
+		)
+		.join("");
 };
 
 const outside = (slug: string) =>
@@ -64,61 +56,27 @@ const href = (slug: string) =>
 const Excerpt = ({
 	post,
 	length,
-	inline,
 	minimum,
-	ellipsis,
 }: {
 	post: Story;
 	length?: number;
-	inline?: boolean;
 	minimum?: number;
-	ellipsis?: boolean;
-}) =>
-	Render.raw({ markup: preview(post, { length, inline, minimum, ellipsis }) });
-
-const Card = ({
-	post,
-	i,
-	classes,
-}: {
-	post: Story;
-	i: number;
-	classes: string;
-}) => (
-	<article class={clsx("pb-6", classes)}>
-		<h3
-			class={clsx("text-xl leading-tight font-bold", {
-				"tracking-wide uppercase": i === 0,
-			})}
-		>
-			<a href={href(post.slug)}>
-				<span class="line-clamp-3">{post.title}</span>
-			</a>
-		</h3>
-		<p class="mt-2 line-clamp-3 text-justify text-sm leading-relaxed italic">
-			{post.description}
-		</p>
-		<p class="mt-4 line-clamp-5 text-justify text-sm leading-relaxed">
-			<Excerpt post={post} length={2} inline />
-		</p>
-		<p class="mt-3 text-xs tracking-wider uppercase">{post.date}</p>
-	</article>
-);
+}) => Render.raw({ markup: preview(post, { length, minimum }) });
 
 const Lead = ({ post, sides }: { post: Story; sides: boolean }) => (
 	<article
 		class={clsx(
-			"flex min-h-0 flex-col pt-8 pb-9 lg:col-start-1 lg:row-start-1 lg:pb-10",
+			"flex min-h-0 flex-col pt-8 pb-9 lg:pb-10",
 			sides && "newspaper-column-rule lg:pr-8",
 		)}
 	>
-		<StoryHeader post={post} href={href(post.slug)} wide={!sides} />
+		<LeadHeader post={post} href={href(post.slug)} />
 		<div class="newspaper-lead-preview min-h-80 flex-1">
 			<div
 				data-preview-truncate
-				class="newspaper-lead-copy prose mx-auto max-w-none text-justify first-letter:float-left first-letter:mr-2 first-letter:text-6xl first-letter:leading-[0.8] first-letter:font-black sm:columns-2 sm:gap-5"
+				class="newspaper-lead-copy prose mx-auto max-w-none first-letter:float-left first-letter:mr-2 first-letter:text-6xl first-letter:leading-[0.8] first-letter:font-black sm:columns-2 sm:gap-8"
 			>
-				<Excerpt post={post} length={12} minimum={6000} ellipsis />
+				<Excerpt post={post} length={12} minimum={6000} />
 			</div>
 		</div>
 		<p class="mt-6 shrink-0 text-end">
@@ -136,27 +94,7 @@ const Lead = ({ post, sides }: { post: Story; sides: boolean }) => (
 	</article>
 );
 
-function* Cards({ stories, split }: { stories: Story[]; split: boolean }) {
-	for (const [i, post] of stories.entries()) {
-		yield (
-			<Card
-				post={post}
-				i={i}
-				classes={clsx(
-					i === 0
-						? "pt-2"
-						: split && i === 1
-							? "pt-8 sm:pt-2"
-							: "pt-8 sm:pt-4 lg:pt-8",
-					split && i % 2 === 0 && "lg:mr-5",
-					split && i % 2 === 1 && "lg:ml-5",
-				)}
-			/>
-		);
-	}
-}
-
-/** `stretched` makes the link cover its card, which must be `relative`. */
+/** `stretched` makes the link cover its row, which must be `relative`. */
 const StoryLink = ({
 	post,
 	stretched = false,
@@ -170,17 +108,17 @@ const StoryLink = ({
 		<a
 			href={href(post.slug)}
 			class={clsx(
-				external && "inline-flex items-start gap-1",
 				stretched &&
-					"group-hover:decoration-current after:absolute after:inset-0 focus-visible:outline-none",
+					"no-underline group-hover:underline after:absolute after:inset-0 focus-visible:outline-none",
 			)}
 			{...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
 		>
-			<span class="line-clamp-3">{post.title}</span>
+			{post.title}
 			{external && (
 				<>
+					{" "}
 					<span
-						class="icon-[ph--arrow-up-right] mt-1 shrink-0 text-sm"
+						class="icon-[ph--arrow-up-right] align-middle text-sm"
 						aria-hidden="true"
 					></span>
 					<span class="sr-only"> (opens in a new tab)</span>
@@ -190,25 +128,19 @@ const StoryLink = ({
 	);
 };
 
-const Dispatch = ({ post, i }: { post: Story; i: number }) => (
-	<article class={clsx("pb-6", i === 0 ? "pt-2" : "pt-8 sm:pt-4 lg:pt-8")}>
-		<h3
-			class={clsx("text-xl leading-tight font-bold", {
-				"tracking-wide uppercase": i === 1,
-			})}
-		>
-			<StoryLink post={post} />
-		</h3>
-		<p class="mt-2 line-clamp-3 text-justify text-sm leading-relaxed italic">
-			{post.description}
-		</p>
-		<p class="mt-3 text-xs tracking-wider uppercase">{post.date}</p>
-	</article>
-);
-
-function* Dispatches({ stories }: { stories: Story[] }) {
-	for (const [i, post] of stories.entries()) {
-		yield <Dispatch post={post} i={i} />;
+function* Briefs({ stories }: { stories: Story[] }) {
+	for (const post of stories) {
+		yield (
+			<article class="pb-8">
+				<h3 class="text-xl leading-tight font-bold text-balance">
+					<StoryLink post={post} />
+				</h3>
+				<p class="mt-2 text-sm leading-relaxed text-pretty italic">
+					{post.description}
+				</p>
+				<p class="mt-3 text-xs tracking-wider uppercase">{post.date}</p>
+			</article>
+		);
 	}
 }
 
@@ -220,112 +152,94 @@ const Features = ({
 	lead: Story;
 	secondary: Story[];
 	filter: string;
-}) => {
-	const briefs = secondary.filter((post) => !outside(post.slug));
-	const dispatches = secondary.filter((post) => outside(post.slug));
-	const split = dispatches.length === 0;
-	const primary = split ? briefs : briefs.slice(0, 2);
-	const overflow = split ? undefined : briefs[2];
-	const sides = briefs.length > 0 || dispatches.length > 0;
+}) => (
+	<section
+		class={clsx(
+			"grid",
+			secondary.length > 0 && "lg:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]",
+		)}
+		aria-label={`Front page, filtered to ${filter} posts.`}
+	>
+		<Lead post={lead} sides={secondary.length > 0} />
 
-	return (
-		<section
-			class={clsx(
-				"grid",
-				sides && "lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)_minmax(0,1fr)]",
-			)}
-			aria-label={`Front page, filtered to ${filter} posts.`}
-		>
-			<Lead post={lead} sides={sides} />
-
-			{briefs.length > 0 && (
-				<section
-					aria-label="In brief"
-					class={clsx(
-						"newspaper-briefs lg:col-start-2 lg:row-start-1 lg:pt-8",
-						split
-							? "newspaper-briefs-wide lg:col-span-2 lg:grid lg:grid-cols-2 lg:content-start lg:px-5"
-							: "lg:px-5",
-						dispatches.length > 0 && "newspaper-column-rule",
-					)}
-				>
-					<Cards stories={primary} split={split} />
-				</section>
-			)}
-
-			{dispatches.length > 0 && (
-				<div
-					class={clsx(
-						"pl-0 sm:pb-10 lg:row-start-1 lg:mt-0 lg:pt-8 lg:pr-5 lg:pb-0 lg:pl-5",
-						overflow ? "sm:mt-0" : "sm:mt-10",
-						briefs.length > 0 ? "lg:col-start-3" : "lg:col-start-2",
-					)}
-				>
-					{overflow && <Card post={overflow} i={2} classes="pt-8 lg:pt-2" />}
-					<section
-						aria-label="External dispatch"
-						class={clsx("newspaper-briefs", overflow && "pt-6")}
-					>
-						<Dispatches stories={dispatches} />
-					</section>
-				</div>
-			)}
-		</section>
-	);
-};
-
-const ArchiveCard = ({ post }: { post: Story }) => (
-	// the whole card is the link, and shows where it starts and ends on hover
-	<article class="group hover:bg-muted has-focus-visible:bg-muted has-focus-visible:outline-foreground relative -mx-3 mb-4 rounded-md px-3 pt-3 pb-4 transition-colors has-focus-visible:outline-2">
-		<p class="mb-2 text-xs tracking-[0.13em] uppercase">
-			{post.date} · {section(post.keywords[0] ?? "")}
-		</p>
-		<h3 class="text-xl leading-tight font-bold">
-			<StoryLink post={post} stretched />
-		</h3>
-		<p class="mt-2 line-clamp-3 text-sm leading-relaxed italic">
-			{post.description}
-		</p>
-	</article>
+		{secondary.length > 0 && (
+			<section
+				aria-label="More top stories"
+				class="grid content-start sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1 lg:pt-8 lg:pl-8"
+			>
+				<Briefs stories={secondary} />
+			</section>
+		)}
+	</section>
 );
 
-function* ArchiveCards({ stories }: { stories: Story[] }) {
-	for (const post of stories) yield <ArchiveCard post={post} />;
+const shortDate = new Intl.DateTimeFormat("en-US", {
+	month: "short",
+	day: "numeric",
+	timeZone: "UTC",
+});
+
+function* ArchiveRows({ stories }: { stories: Story[] }) {
+	for (const post of stories) {
+		yield (
+			// the whole row is the link
+			<li class="group hover:bg-muted has-focus-visible:bg-muted has-focus-visible:outline-foreground relative -mx-3 grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-4 rounded-md px-3 py-2 has-focus-visible:outline-2 sm:grid-cols-[4rem_minmax(0,1fr)_auto]">
+				<time
+					class="text-muted-foreground font-mono text-sm"
+					datetime={parseDate(post.date).toISOString().slice(0, 10)}
+				>
+					{shortDate.format(parseDate(post.date))}
+				</time>
+				<span class="font-heading text-lg leading-snug font-bold">
+					<StoryLink post={post} stretched />
+				</span>
+				<span class="text-muted-foreground hidden text-xs tracking-[0.13em] uppercase sm:inline">
+					{section(post)}
+				</span>
+			</li>
+		);
+	}
+}
+
+function* ArchiveYears({ stories }: { stories: Story[] }) {
+	const years = Map.groupBy(stories, (post) =>
+		parseDate(post.date).getUTCFullYear(),
+	);
+
+	for (const [year, posts] of years) {
+		yield (
+			<section
+				class="border-foreground/35 grid gap-x-8 gap-y-3 border-t pt-6 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]"
+				aria-label={String(year)}
+			>
+				<h2 class="text-3xl leading-none font-black lg:sticky lg:top-6 lg:self-start">
+					{year}
+				</h2>
+				<ol class="list-none">
+					<ArchiveRows stories={posts} />
+				</ol>
+			</section>
+		);
+	}
 }
 
 const Archive = ({ stories }: { stories: Story[] }) => (
-	<section
-		class="border-foreground/35 mt-10 border-t pt-8"
-		aria-label="Archive"
-	>
-		<div class="newspaper-archive grid gap-x-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-			<ArchiveCards stories={stories} />
-		</div>
+	<section class="mt-8" aria-label="Archive">
+		<ArchiveYears stories={stories} />
 	</section>
 );
 
 async function* Front({ filter }: { filter: string }) {
-	const filtered =
-		filter === "all"
-			? posts
-			: posts.filter((post) =>
-					post.keywords.some((keyword) => section(keyword) === filter),
-				);
+	const filtered = filter === "all" ? posts : inSection(posts, filter);
 	const lead =
 		filtered.find((post) => !outside(post.slug)) ??
 		filtered.find((post) => outside(post.slug));
 	const secondary = filtered.filter((post) => post !== lead).slice(0, 4);
 
-	const featured = await Promise.all(
-		(lead ? [lead, ...secondary] : []).map(async (post) =>
-			outside(post.slug) ? post : ((await getPost(post.slug)) ?? post),
-		),
-	);
-
 	yield lead ? (
 		<Features
-			lead={featured[0]!}
-			secondary={featured.slice(1)}
+			lead={(await getPost(lead.slug)) ?? lead}
+			secondary={secondary}
 			filter={filter}
 		/>
 	) : (
@@ -342,7 +256,7 @@ async function* Front({ filter }: { filter: string }) {
 export const page = Route.get("/").use((c) => {
 	if (c.markdown(llmsText)) return;
 
-	const filter = section(c.url.searchParams.get("filter") ?? "all");
+	const filter = c.url.searchParams.get("filter") ?? "all";
 	const all = filter === "all";
 
 	return (

@@ -1,5 +1,8 @@
 import type { Post } from "@/lib/types";
 
+/** Heading names are the Markdown source, so dashes aren't converted yet. */
+const dashes = (name: string) => name.replaceAll("---", "—");
+
 function* Items({ post }: { post: Post }) {
 	yield (
 		<li>
@@ -11,7 +14,7 @@ function* Items({ post }: { post: Post }) {
 		if (heading.level === 2) {
 			yield (
 				<li>
-					<a href={`#${heading.id}`}>{heading.name}</a>
+					<a href={`#${heading.id}`}>{dashes(heading.name)}</a>
 				</li>
 			);
 		}

@@ -1,4 +1,4 @@
-export const title = "The Public Interface";
+export const title = "Public Interface";
 export const description = "Independent journal, written by Ross Robino";
 export const location = "Michigan, USA";
 export const host = "int.pub";

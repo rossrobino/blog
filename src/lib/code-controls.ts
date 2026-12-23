@@ -18,16 +18,16 @@ export const codeControls: NonNullable<Options["plugins"]>[number] = (md) => {
 		const lang = info.split(/\s+/)[0] || "Code";
 
 		return /* html */ `
-<div class="code-block bg-base-900 selection:bg-base-50 selection:text-base-900 my-6 -mx-6 rounded-none shadow-sm sm:mx-0 sm:rounded-md">
+<div class="code-block my-6 -mx-6 sm:mx-0">
 	${
 		!info.endsWith("hide")
-			? `<div class="bg-base-800 flex items-center justify-between gap-2 rounded-t-md px-2 pt-px">
-		<span class="text-base-200 px-2 font-mono text-sm">${Render.escape({ markup: lang })}</span>
+			? `<div class="flex items-center justify-between gap-2 px-2 pt-1">
+		<span class="text-muted-foreground px-4 font-mono text-sm">${Render.escape({ markup: lang })}</span>
 		<drab-share class="contents" text="${Render.escape({ attr: token.content })}">
 			<button
 				data-trigger
 				type="button"
-				class="text-base-200 ghost icon bg-base-800"
+				class="text-muted-foreground ghost icon"
 				aria-label="Copy code to clipboard"
 			>
 				<span data-content class="contents">

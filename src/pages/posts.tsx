@@ -15,34 +15,27 @@ import { Render, Route } from "ovr";
 const markdownPath = (slug: string) =>
 	page.url({ params: { slug: `${slug}.md` } });
 
-function* Keywords({ post }: { post: Post }) {
-	for (const keyword of new Set(post.keywords.map(section))) {
-		yield (
-			<li>
-				<a href={`/?filter=${encodeURIComponent(keyword)}`}>{keyword}</a>
-			</li>
-		);
-	}
-}
-
-const Topics = ({ post, path }: { post: Post; path: string }) => (
+const Details = ({ post, path }: { post: Post; path: string }) => (
 	<aside
 		class="newspaper-aside border-foreground/35 border-b py-5 lg:col-start-1 lg:row-start-1 lg:border-b-0 lg:py-0"
-		aria-label="Topics"
+		aria-label="About this article"
 	>
-		<ul class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-			<Keywords post={post} />
+		<ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm lg:flex-col lg:items-start">
+			<li>
+				<a class="capitalize" href={`/?filter=${section(post)}`}>
+					{section(post) === "ai" ? "AI" : section(post)}
+				</a>
+			</li>
+			<li>
+				<a href={`${repository}/blob/main/src/content/${post.file}`}>Edit</a>
+			</li>
+			<li>
+				<Share path={path} />
+			</li>
+			<li class="-ms-2.5">
+				<SocialLinks />
+			</li>
 		</ul>
-		<div class="mt-6 flex flex-wrap items-center gap-3">
-			<a
-				class="button secondary"
-				href={`${repository}/blob/main/src/content/${post.file}`}
-			>
-				Edit
-			</a>
-			<Share path={path} />
-			<SocialLinks />
-		</div>
 	</aside>
 );
 
@@ -54,7 +47,7 @@ const Navigation = ({ i }: { i: number }) => {
 
 	return (
 		<nav
-			class="newspaper-double-rule-top newspaper-double-rule-bottom newspaper-double-rule-inverted mt-12 grid gap-6 py-6 sm:grid-cols-2"
+			class="border-foreground/35 mt-12 grid gap-6 border-t py-6 sm:grid-cols-2"
 			aria-label="Post navigation"
 		>
 			{previous ? (
@@ -100,7 +93,7 @@ const Article = ({
 	path: string;
 }) => (
 	<article>
-		<StoryHeader post={post} ruled showDate={false} />
+		<StoryHeader post={post} />
 
 		<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(10rem,0.8fr)_minmax(0,3fr)_minmax(10rem,0.8fr)]">
 			<aside
@@ -114,7 +107,7 @@ const Article = ({
 				{Render.raw({ markup: post.html })}
 			</div>
 
-			<Topics post={post} path={path} />
+			<Details post={post} path={path} />
 		</div>
 
 		<Navigation i={i} />
