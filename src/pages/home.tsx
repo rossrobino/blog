@@ -47,6 +47,18 @@ const preview = (post: Story, { length = 3, minimum = 0 } = {}) => {
 		.join("");
 };
 
+/** Whether a post is only headings and paragraphs, which its preview can hold. */
+const plain = (post: Story) =>
+	"html" in post &&
+	typeof post.html === "string" &&
+	!/<(img|iframe|video|audio|canvas|embed|object|e-chart|hr)\b/i.test(
+		post.html,
+	) &&
+	!post.html
+		.replace(/<(h[1-6]|p)(?:\s[^>]*)?>[\s\S]*?<\/\1>/g, "")
+		.replace(/<[^>]+>/g, "")
+		.trim();
+
 const outside = (slug: string) =>
 	slug.startsWith("http://") || slug.startsWith("https://");
 
@@ -74,12 +86,14 @@ const Lead = ({ post, sides }: { post: Story; sides: boolean }) => (
 		<div class="newspaper-lead-preview min-h-80 flex-1">
 			<div
 				data-preview-truncate
+				data-preview-plain={plain(post)}
 				class="newspaper-lead-copy prose mx-auto max-w-none first-letter:float-left first-letter:mr-2 first-letter:text-6xl first-letter:leading-[0.8] first-letter:font-black sm:columns-2 sm:gap-8"
 			>
 				<Excerpt post={post} length={12} minimum={6000} />
 			</div>
 		</div>
-		<p class="mt-6 shrink-0 text-end">
+		{/* hidden by the client when the preview turns out to be the whole post */}
+		<p class="mt-6 shrink-0 text-end" data-preview-more>
 			<a
 				class="inline-flex items-center gap-1.5 font-bold tracking-wider"
 				href={href(post.slug)}

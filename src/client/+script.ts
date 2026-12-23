@@ -63,6 +63,13 @@ const contents = () => {
 const previews = () => {
 	for (const element of document.querySelectorAll("[data-preview-truncate]")) {
 		const source = element.innerHTML;
+		const more = element
+			.closest("article")
+			?.querySelector<HTMLElement>("[data-preview-more]");
+		// the server ends an excerpt with an ellipsis if it left paragraphs out
+		const whole =
+			element.hasAttribute("data-preview-plain") &&
+			!element.textContent?.trimEnd().endsWith("…");
 		const size = element.textContent?.length ?? 0;
 		const overflow = () =>
 			element.scrollWidth > element.clientWidth + 1 ||
@@ -104,7 +111,9 @@ const previews = () => {
 		const fit = () => {
 			render();
 
-			if (!overflow()) return;
+			const fits = !overflow();
+			if (more) more.hidden = fits && whole;
+			if (fits) return;
 
 			let start = 0;
 			let end = size;
