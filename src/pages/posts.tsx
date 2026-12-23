@@ -95,7 +95,7 @@ const Article = ({
 	<article>
 		<StoryHeader post={post} />
 
-		<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(10rem,0.8fr)_minmax(0,3fr)_minmax(10rem,0.8fr)]">
+		<div class="grid items-start gap-8 lg:mt-8 lg:grid-cols-[minmax(10rem,0.8fr)_minmax(0,3fr)_minmax(10rem,0.8fr)]">
 			<aside
 				class="newspaper-aside border-foreground/35 border-b py-5 lg:col-start-3 lg:row-start-1 lg:border-b-0 lg:py-0"
 				aria-label="In this article"
