@@ -1,5 +1,5 @@
 import { author, homepage } from "@/lib/info";
-import { section } from "@/lib/section";
+import { topic } from "@/lib/topics";
 import type { Story } from "@/lib/types";
 import { clsx } from "clsx";
 
@@ -7,7 +7,7 @@ import { clsx } from "clsx";
 export const LeadHeader = ({ post, href }: { post: Story; href: string }) => (
 	<header class="newspaper-lead-header pb-8">
 		<p class="mb-3 text-xs font-bold tracking-[0.16em] uppercase">
-			{post.date} · {section(post)}
+			{post.date} · {topic(post)}
 		</p>
 		<h2
 			class={clsx(

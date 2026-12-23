@@ -1,6 +1,6 @@
 import { parseDate } from "@/lib/format-date";
 import * as info from "@/lib/info";
-import { sectionNames } from "@/lib/section";
+import { topics } from "@/lib/topics";
 import { SiteSearch } from "@/ui/site-search";
 import type { Route } from "ovr";
 
@@ -48,7 +48,7 @@ function* Sections({
 		</a>
 	);
 
-	for (const filter of sectionNames) {
+	for (const filter of topics) {
 		yield (
 			<a
 				href={

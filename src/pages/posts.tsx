@@ -1,7 +1,7 @@
 import { formatDate } from "@/lib/format-date";
 import { getPost, localPosts } from "@/lib/get-posts";
 import { repository } from "@/lib/info";
-import { section } from "@/lib/section";
+import { topic, topicName } from "@/lib/topics";
 import type { Post } from "@/lib/types";
 import { Layout } from "@/pages/layout";
 import { EChartScript } from "@/ui/echart-script";
@@ -22,8 +22,8 @@ const Details = ({ post, path }: { post: Post; path: string }) => (
 	>
 		<ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm lg:flex-col lg:items-start">
 			<li>
-				<a class="capitalize" href={`/?filter=${section(post)}`}>
-					{section(post) === "ai" ? "AI" : section(post)}
+				<a href={`/?filter=${encodeURIComponent(topic(post))}`}>
+					{topicName(topic(post))}
 				</a>
 			</li>
 			<li>

@@ -1,7 +1,7 @@
 import { parseDate } from "@/lib/format-date";
 import { getPost, posts } from "@/lib/get-posts";
 import * as info from "@/lib/info";
-import { inSection, section } from "@/lib/section";
+import { normalize, topic, withKeyword } from "@/lib/topics";
 import type { Story } from "@/lib/types";
 import { Layout } from "@/pages/layout";
 import { page as postPage } from "@/pages/posts";
@@ -208,7 +208,7 @@ function* ArchiveRows({ stories }: { stories: Story[] }) {
 					<StoryLink post={post} stretched />
 				</span>
 				<span class="text-muted-foreground hidden text-xs tracking-[0.13em] uppercase sm:inline">
-					{section(post)}
+					{topic(post)}
 				</span>
 			</li>
 		);
@@ -244,7 +244,7 @@ const Archive = ({ stories }: { stories: Story[] }) => (
 );
 
 async function* Front({ filter }: { filter: string }) {
-	const filtered = filter === "all" ? posts : inSection(posts, filter);
+	const filtered = filter === "all" ? posts : withKeyword(posts, filter);
 	const lead =
 		filtered.find((post) => !outside(post.slug)) ??
 		filtered.find((post) => outside(post.slug));
@@ -270,7 +270,7 @@ async function* Front({ filter }: { filter: string }) {
 export const page = Route.get("/").use((c) => {
 	if (c.markdown(llmsText)) return;
 
-	const filter = c.url.searchParams.get("filter") ?? "all";
+	const filter = normalize(c.url.searchParams.get("filter") ?? "all");
 	const all = filter === "all";
 
 	return (
