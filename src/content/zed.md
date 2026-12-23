@@ -1,7 +1,7 @@
 ---
 title: Zed Review
 description: A really good way to edit text
-keywords: writing, md, editing, text
+keywords: tools, zed, editor, writing, md
 date: 2026, 12, 17
 ---
 
